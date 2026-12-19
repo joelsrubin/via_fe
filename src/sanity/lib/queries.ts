@@ -1,5 +1,37 @@
 import { defineQuery } from "next-sanity";
 
+export const HOME_PAGE_QUERY = defineQuery(`
+  *[_type == "homePage"][0]{
+    about {
+      title,
+      text
+    },
+    services {
+      title,
+      text,
+      accordion[] {
+        _key,
+        title,
+        skills
+      }
+    },
+    footer {
+      title,
+      clients,
+      cta {
+        label,
+        href
+      },
+      socials[] {
+        _key,
+        label,
+        href,
+        icon
+      }
+    }
+  }
+`);
+
 export const SLUGS_QUERY = defineQuery(`
   *[_type == "page" && defined(slug.current)]{
     "slug": slug.current

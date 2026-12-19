@@ -1,32 +1,32 @@
-import Link from "next/link";
-
+import { AboutSection } from "@/components/sections/AboutSection";
+import { FooterSection } from "@/components/sections/FooterSection";
+import { Hero } from "@/components/sections/Hero";
+import { SelectClients } from "@/components/sections/SelectClients";
+import { Services } from "@/components/sections/Services";
+import { resolveHomeContent } from "@/content/home";
 import { sanityFetch } from "@/sanity/lib/client";
-import { SLUGS_QUERY } from "@/sanity/lib/queries";
-import type { SlugQueryResult } from "@/sanity/types";
+import { HOME_PAGE_QUERY } from "@/sanity/lib/queries";
+import type { HomePageQueryResult } from "@/sanity/types";
 
 export default async function Home() {
-  const slugs = await sanityFetch<SlugQueryResult>(SLUGS_QUERY);
+  const page = await sanityFetch<HomePageQueryResult>(HOME_PAGE_QUERY);
+  const content = resolveHomeContent(page);
 
   return (
-    <div className="flex min-h-screen flex-col items-center bg-zinc-50 px-6 py-24 font-sans dark:bg-black">
-      <main className="w-full max-w-3xl">
-        <h1 className="mb-8 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-          Pages
-        </h1>
-        <nav className="flex flex-wrap gap-3">
-          {slugs.map(({ slug }) =>
-            slug ? (
-              <Link
-                key={slug}
-                href={`/${slug}`}
-                className="rounded-md border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800"
-              >
-                {slug}
-              </Link>
-            ) : null,
-          )}
-        </nav>
-      </main>
-    </div>
+    <main className="flex flex-1 flex-col bg-navy">
+      <Hero />
+      <AboutSection heading={content.about.heading} body={content.about.body} />
+      <Services
+        heading={content.services.heading}
+        intro={content.services.intro}
+        items={content.services.items}
+      />
+      <SelectClients
+        heading={content.clients.heading}
+        names={content.clients.names}
+        cta={content.cta}
+      />
+      <FooterSection socials={content.footer.socials} />
+    </main>
   );
 }
