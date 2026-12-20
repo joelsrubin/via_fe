@@ -14,6 +14,12 @@ export type ServiceItemContent = {
   skills: readonly string[];
 };
 
+export type ClientContent = {
+  id: string;
+  text: string;
+  href: string;
+};
+
 export type SocialLinkContent = {
   id: string;
   label: string;
@@ -33,7 +39,7 @@ export type HomeContent = {
   };
   clients: {
     heading: string;
-    names: readonly string[];
+    items: readonly ClientContent[];
   };
   cta: {
     label: string;
@@ -68,9 +74,13 @@ export function resolveHomeContent(page: HomePageQueryResult): HomeContent {
         .filter((skill) => skill.length > 0),
     }));
 
-  const names = (cmsFooter?.clients ?? [])
-    .map((name) => clean(name))
-    .filter((name) => name.length > 0);
+  const clients = (cmsFooter?.clients ?? [])
+    .map((client, index) => ({
+      id: clean(client._key) || `client-${index + 1}`,
+      text: clean(client.text),
+      href: clean(client.href),
+    }))
+    .filter((client) => client.text.length > 0);
 
   const socials = (cmsFooter?.socials ?? [])
     .map((social, index) => {
@@ -99,7 +109,7 @@ export function resolveHomeContent(page: HomePageQueryResult): HomeContent {
     },
     clients: {
       heading: clean(cmsFooter?.title),
-      names,
+      items: clients,
     },
     cta: {
       label: clean(cmsCta?.label),

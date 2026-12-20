@@ -8,6 +8,7 @@
   --cream: #f1f1e7;
   --dark: #191d2b;
   --light: #fbfaf5;
+  --client-hover: #c9d1dd;
   --orange: #ff8c24;
   --orange-hover: #e77e1f;
 
@@ -29,6 +30,7 @@
   --color-cream: var(--cream);
   --color-dark: var(--dark);
   --color-light: var(--light);
+  --color-client-hover: var(--client-hover);
   --color-orange: var(--orange);
   --color-orange-hover: var(--orange-hover);
 
@@ -47,32 +49,69 @@ body {
 }
 
 /**
- * Desktop About grain overlay.
- * Replace with the Figma grain export when available:
- *   background-image: url("/textures/grain.png");
+ * Shared background texture image. The source PNG is transparent grain;
+ * each layer sets its own opacity and blend mode per the design spec.
+ * `cover` + centered matches Figma's Fill crop.
  */
-.about-grain {
+.texture-fill {
+  background-image: url("/texture.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/**
+ * Separate Noise / Texture effect layered with the shared texture image.
+ * Used on the About background (desktop only) and Services background.
+ */
+.noise-effect {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   background-size: 160px 160px;
   mix-blend-mode: soft-light;
 }
 
 /**
- * Hero texture — stays true to the navy base (#4B526D), with grain and very
- * subtle tonal variation so the page reads as one navy field.
- * Replace with the Figma texture export when available:
- *   background-image: url("/textures/hero.webp");
+ * Transparent wave cutout shared by the hero texture and Services section.
+ * The wave-shaped band at the bottom is masked out so the background behind
+ * shows through instead of painting a separate colored wave.
+ * Set `--wave-h` on the element (42px/154px hero, 52px/154px Services).
  */
-.hero-texture {
-  background-color: var(--navy);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.26'/%3E%3C/svg%3E"),
-    radial-gradient(100% 80% at 50% 0%, rgba(161, 174, 193, 0.12) 0%, rgba(161, 174, 193, 0) 60%),
-    radial-gradient(90% 75% at 88% 75%, rgba(25, 29, 43, 0.18) 0%, rgba(25, 29, 43, 0) 65%),
-    linear-gradient(180deg, #4e5570 0%, #4b526d 52%, #464d67 100%);
-  background-size:
-    160px 160px,
-    cover,
-    cover,
-    cover;
+.wave-cutout {
+  -webkit-mask-image:
+    linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%20155'%20preserveAspectRatio%3D'none'%3E%3Cpath%20fill%3D'white'%20fill-rule%3D'evenodd'%20d%3D'M0%200H1440V155H0Z%20M927.833%2021.9405C956.992%2035.3848%20984.689%2051.777%201013.61%2065.7067C1052.08%2084.2383%201095.4%2092.6444%201137.56%2097.3726C1209.21%20105.408%201275.68%2094.0258%201344.86%2077.554C1377.89%2067.2639%201409.3%2054.3663%201440%2042.5859V155H0V38.0871C15.1128%2036.1779%2030.6336%2034.7811%2046.4757%2033.7589C131.12%2028.297%20211.148%2050.1913%20290.914%2075.5331C373.712%20101.838%20453.416%20102.716%20537.484%2077.9652C590.706%2062.2959%20641.973%2040.699%20694.71%2023.5315C772.063%20-1.64931%20852.402%20-12.8393%20927.833%2021.9405Z'%2F%3E%3C%2Fsvg%3E");
+  mask-image:
+    linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%20155'%20preserveAspectRatio%3D'none'%3E%3Cpath%20fill%3D'white'%20fill-rule%3D'evenodd'%20d%3D'M0%200H1440V155H0Z%20M927.833%2021.9405C956.992%2035.3848%20984.689%2051.777%201013.61%2065.7067C1052.08%2084.2383%201095.4%2092.6444%201137.56%2097.3726C1209.21%20105.408%201275.68%2094.0258%201344.86%2077.554C1377.89%2067.2639%201409.3%2054.3663%201440%2042.5859V155H0V38.0871C15.1128%2036.1779%2030.6336%2034.7811%2046.4757%2033.7589C131.12%2028.297%20211.148%2050.1913%20290.914%2075.5331C373.712%20101.838%20453.416%20102.716%20537.484%2077.9652C590.706%2062.2959%20641.973%2040.699%20694.71%2023.5315C772.063%20-1.64931%20852.402%20-12.8393%20927.833%2021.9405Z'%2F%3E%3C%2Fsvg%3E");
+  /* Overlap the flat upper mask slightly into the wave band to avoid a
+     sub-pixel transparent seam when the accordion changes section height. */
+  -webkit-mask-size:
+    100% calc(100% - var(--wave-h, 52px) + 2px),
+    100% var(--wave-h, 52px);
+  mask-size:
+    100% calc(100% - var(--wave-h, 52px) + 2px),
+    100% var(--wave-h, 52px);
+  -webkit-mask-position:
+    top,
+    bottom;
+  mask-position:
+    top,
+    bottom;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/**
+ * Paints the wave-shaped region itself (the inverse of `.wave-cutout`)
+ * so the desktop lower wave can carry its own navy fill and 30% texture.
+ */
+.wave-shape {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%20155'%20preserveAspectRatio%3D'none'%3E%3Cpath%20fill%3D'white'%20fill-rule%3D'evenodd'%20d%3D'M927.833%2021.9405C956.992%2035.3848%20984.689%2051.777%201013.61%2065.7067C1052.08%2084.2383%201095.4%2092.6444%201137.56%2097.3726C1209.21%20105.408%201275.68%2094.0258%201344.86%2077.554C1377.89%2067.2639%201409.3%2054.3663%201440%2042.5859V155H0V38.0871C15.1128%2036.1779%2030.6336%2034.7811%2046.4757%2033.7589C131.12%2028.297%20211.148%2050.1913%20290.914%2075.5331C373.712%20101.838%20453.416%20102.716%20537.484%2077.9652C590.706%2062.2959%20641.973%2040.699%20694.71%2023.5315C772.063%20-1.64931%20852.402%20-12.8393%20927.833%2021.9405Z'%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%20155'%20preserveAspectRatio%3D'none'%3E%3Cpath%20fill%3D'white'%20fill-rule%3D'evenodd'%20d%3D'M927.833%2021.9405C956.992%2035.3848%20984.689%2051.777%201013.61%2065.7067C1052.08%2084.2383%201095.4%2092.6444%201137.56%2097.3726C1209.21%20105.408%201275.68%2094.0258%201344.86%2077.554C1377.89%2067.2639%201409.3%2054.3663%201440%2042.5859V155H0V38.0871C15.1128%2036.1779%2030.6336%2034.7811%2046.4757%2033.7589C131.12%2028.297%20211.148%2050.1913%20290.914%2075.5331C373.712%20101.838%20453.416%20102.716%20537.484%2077.9652C590.706%2062.2959%20641.973%2040.699%20694.71%2023.5315C772.063%20-1.64931%20852.402%20-12.8393%20927.833%2021.9405Z'%2F%3E%3C%2Fsvg%3E");
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }

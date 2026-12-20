@@ -23,7 +23,7 @@ export default async function Home() {
       />
       <SelectClients
         heading={content.clients.heading}
-        names={content.clients.names}
+        clients={content.clients.items}
         cta={content.cta}
       />
       <FooterSection socials={content.footer.socials} />

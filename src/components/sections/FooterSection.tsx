@@ -10,14 +10,19 @@ type FooterSectionProps = {
 /**
  * Footer
  * Desktop (1440): 40 padding; icons right aligned in a 119 × 42 group with
- *   10 gap; no wordmark.
+ *   10 gap; no wordmark. Navy base with 30% Normal texture.
  * Mobile (390): 20 padding; small wordmark on left, icons on right;
  *   three 38 × 38 icon boxes with 4 gaps; 87 high.
  */
 export function FooterSection({ socials }: FooterSectionProps) {
   return (
-    <footer className="bg-navy text-cream">
-      <div className="mx-auto w-full max-w-[920px] border-t border-line-invert px-5 md:px-0">
+    <footer className="relative isolate bg-navy text-cream">
+      <div
+        aria-hidden="true"
+        className="texture-fill pointer-events-none absolute inset-0 opacity-30"
+      />
+
+      <div className="relative mx-auto w-full max-w-[920px] border-t border-line-invert px-5 md:px-0">
         <div className="flex min-h-[87px] items-center justify-between md:min-h-0 md:justify-end md:py-10">
           <Image
             src="/logo.svg"

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Wave } from "@/components/Wave";
+import { NoiseEffect } from "@/components/NoiseEffect";
 import type { ServiceItemContent } from "@/content/home";
 
 type ServicesProps = {
@@ -16,15 +16,38 @@ type ServicesProps = {
  * Desktop (1440): content starts 180 below section top; 920 centered content
  *   area (260 side inset); intro max 700; 24 heading → intro; 80 intro →
  *   accordion; 48 between rows; 160 after last row before ≈154 wave divider.
+ *   Cream body + 30% Normal texture and separate texture effect; the lower
+ *   wave is a fixed-height navy fill with 30% Normal texture.
  * Mobile (390): 80 top padding; 24 side insets (342 content width);
  *   20 heading → intro; 80 → accordion; 48 between rows; 100 → ≈52 divider.
+ *   Cream body + 30% Normal texture and separate texture effect; the lower
+ *   wave is a fixed-height cream edge over the navy fill.
  */
 export function Services({ heading, intro, items }: ServicesProps) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <section aria-labelledby="services-heading" className="bg-cream text-dark">
-      <div className="mx-auto w-full max-w-[920px] px-6 pt-20 md:px-0 md:pt-[180px]">
+    <section
+      aria-labelledby="services-heading"
+      className="relative isolate text-dark"
+    >
+      {/* Continuous cream body: 30% Normal texture + separate texture effect. */}
+      <div aria-hidden="true" className="absolute inset-0 isolate">
+        <div className="absolute inset-0 bg-cream" />
+        <div className="texture-fill absolute inset-0 opacity-30" />
+        <NoiseEffect className="inset-0" />
+      </div>
+
+      {/* Lower wave: fixed-height navy fill + 30% Normal texture. */}
+      <div
+        aria-hidden="true"
+        className="wave-shape absolute inset-x-0 bottom-0 h-[52px] md:h-[154px]"
+      >
+        <div className="absolute inset-0 bg-navy" />
+        <div className="texture-fill absolute inset-0 opacity-30" />
+      </div>
+
+      <div className="relative mx-auto w-full max-w-[920px] px-6 pt-20 md:px-6 md:pt-[180px] lg:px-0">
         <div className="max-w-[700px]">
           <h2
             id="services-heading"
@@ -60,9 +83,7 @@ export function Services({ heading, intro, items }: ServicesProps) {
                       aria-hidden="true"
                       className={[
                         "h-5 w-5 shrink-0 transition-transform duration-300 ease-out md:h-6 md:w-6",
-                        isOpen
-                          ? "rotate-45 text-orange"
-                          : "text-muted group-hover:text-orange",
+                        isOpen ? "rotate-45 " : "text-muted ",
                       ].join(" ")}
                       fill="none"
                     >
@@ -101,9 +122,10 @@ export function Services({ heading, intro, items }: ServicesProps) {
         </ul>
       </div>
 
-      <Wave
-        tone="navy"
-        className="mt-[100px] h-[52px] w-full md:mt-40 md:h-[154px]"
+      {/* Spacer for the wave band. */}
+      <div
+        aria-hidden="true"
+        className="mt-[100px] h-[52px] md:mt-40 md:h-[154px]"
       />
     </section>
   );

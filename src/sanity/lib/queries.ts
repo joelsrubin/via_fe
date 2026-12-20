@@ -17,7 +17,11 @@ export const HOME_PAGE_QUERY = defineQuery(`
     },
     footer {
       title,
-      clients,
+      clients[] {
+        _key,
+        text,
+        href
+      },
       cta {
         label,
         href

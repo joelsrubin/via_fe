@@ -1,22 +1,26 @@
 import Image from "next/image";
+
 /**
  * Hero
- * Desktop (1440): section 632 high; wordmark 254 × 152 centered, top at 260;
- *   texture reaches y=752 underneath the wave (wave box 632 → 752).
+ * Desktop (1440): section 660 high; wordmark 254 × 152 centered, top at 260;
+ *   navy base + 35% Overlay texture, masked into the transparent wave at the
+ *   bottom so the textured About background shows through.
  * Mobile (390): section 528 high; wordmark 147 × 88 centered, top at 220;
- *   first wave ≈28 high, starting at y=527.
+ *   wave cutout scaled to 42px at the bottom edge.
  */
 export function Hero() {
   return (
     <section
       aria-label="Via"
-      className="relative z-10 mb-[27px] h-[528px] text-cream md:mb-0 md:h-[632px]"
+      className="relative z-10 h-[528px] text-cream md:h-[660px]"
     >
-      {/* Texture extends past the hero box to sit underneath the wave. */}
       <div
         aria-hidden="true"
-        className="hero-texture absolute inset-x-0 top-0 h-[555px] md:h-[751px]"
-      />
+        className="wave-cutout absolute inset-0 isolate [--wave-h:42px] md:[--wave-h:154px]"
+      >
+        <div className="absolute inset-0 bg-navy" />
+        <div className="texture-fill absolute inset-0 opacity-[0.35] mix-blend-overlay" />
+      </div>
 
       <div className="relative z-10 flex justify-center pt-[220px] md:pt-[260px]">
         <Image

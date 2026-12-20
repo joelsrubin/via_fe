@@ -27,7 +27,11 @@ export type HomePageQueryResult = {
   } | null;
   footer?: {
     title?: string | null;
-    clients?: (string | null)[] | null;
+    clients?: {
+      _key?: string | null;
+      text?: string | null;
+      href?: string | null;
+    }[] | null;
     cta?: {
       label?: string | null;
       href?: string | null;
