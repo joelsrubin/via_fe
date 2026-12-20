@@ -29,7 +29,7 @@ export function Services({ heading, intro, items }: ServicesProps) {
   return (
     <section
       aria-labelledby="services-heading"
-      className="relative isolate text-dark"
+      className="relative isolate overflow-x-clip text-dark"
     >
       {/* Continuous cream body: 30% Normal texture + separate texture effect. */}
       <div aria-hidden="true" className="absolute inset-0 isolate">
@@ -77,7 +77,7 @@ export function Services({ heading, intro, items }: ServicesProps) {
                     onClick={() => setOpenId(isOpen ? null : item.id)}
                     className="group flex w-full cursor-pointer items-center justify-start gap-4 text-left"
                   >
-                    <span>{item.title}</span>
+                    <span className="uppercase">{item.title}</span>
                     <svg
                       viewBox="0 0 24 24"
                       aria-hidden="true"
@@ -96,6 +96,16 @@ export function Services({ heading, intro, items }: ServicesProps) {
                     </svg>
                   </button>
                 </h3>
+
+                <div
+                  aria-hidden="true"
+                  className={[
+                    "h-px w-full origin-left bg-line transition-transform",
+                    isOpen
+                      ? "scale-x-100 duration-[600ms] ease-[cubic-bezier(0.4,1.48,0.75,1)]"
+                      : "scale-x-0 duration-300 ease-out",
+                  ].join(" ")}
+                />
 
                 <div
                   id={panelId}

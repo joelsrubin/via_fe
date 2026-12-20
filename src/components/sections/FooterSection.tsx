@@ -22,7 +22,7 @@ export function FooterSection({ socials }: FooterSectionProps) {
         className="texture-fill pointer-events-none absolute inset-0 opacity-30"
       />
 
-      <div className="relative mx-auto w-full max-w-[920px] border-t border-line-invert px-5 md:px-0">
+      <div className="relative mx-auto w-full max-w-[920px] px-5">
         <div className="flex min-h-[87px] items-center justify-between md:min-h-0 md:justify-end md:py-10">
           <Image
             src="/logo.svg"
@@ -44,11 +44,11 @@ export function FooterSection({ socials }: FooterSectionProps) {
                     ? "noopener noreferrer"
                     : undefined
                 }
-                className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line-invert text-cream transition-colors hover:border-orange hover:text-orange md:h-[42px] md:w-[33px] md:rounded-none md:border-0"
+                className="flex h-[42px] w-[42px] items-center justify-center  text-cream transition-colors hover:border-client-hover hover:text-client-hover focus-visible:border-client-hover focus-visible:text-client-hover md:h-[42px] md:w-[42px] md:rounded-none md:border-0"
               >
                 <SocialIcon
                   name={social.icon}
-                  className="h-[18px] w-[18px] md:h-[22px] md:w-[22px]"
+                  className="h-[36px] w-[36px] md:h-[42px] md:w-[42px]"
                 />
               </a>
             ))}

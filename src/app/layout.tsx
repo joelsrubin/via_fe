@@ -5,7 +5,7 @@ import "./globals.css";
 const familjenGrotesk = Familjen_Grotesk({
   variable: "--font-familjen-grotesk",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {

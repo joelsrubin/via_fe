@@ -52,7 +52,7 @@ export function SelectClients({ heading, clients, cta }: SelectClientsProps) {
                       ? "noopener noreferrer"
                       : undefined
                   }
-                  className="inline-flex items-center px-2 py-2 font-display text-[18px] leading-none transition-colors focus-visible:text-client-hover md:hover:text-client-hover"
+                  className="inline-flex items-center px-2 py-2 font-display text-[18px] leading-none transition-colors focus-visible:text-client-hover md:hover:text-client-hover hover:underline"
                 >
                   {client.text}
                 </a>
@@ -67,10 +67,16 @@ export function SelectClients({ heading, clients, cta }: SelectClientsProps) {
 
         <a
           href={cta.href}
-          className="mt-[60px] inline-flex h-12 items-center gap-2 rounded-full bg-orange px-7 text-[15px] text-white uppercase transition-colors hover:bg-orange-hover active:bg-orange-hover md:h-[52px]"
+          className="w-full sm:w-auto mt-[60px] inline-flex h-12 items-center justify-center whitespace-nowrap text-center sm:justify-start sm:text-left gap-2 rounded-full bg-orange px-7 text-[16px] font-medium text-black sm:text-white uppercase transition-colors hover:bg-orange-hover active:bg-orange-hover md:h-[52px]"
         >
           {cta.label}
-          <Image src="/arrow.svg" alt="Arrow Right" width={20} height={20} />
+          <Image
+            className="invert shrink-0 sm:invert-0"
+            src="/arrow.svg"
+            alt="Arrow Right"
+            width={20}
+            height={20}
+          />
         </a>
       </div>
     </section>
