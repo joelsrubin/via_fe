@@ -29,7 +29,7 @@ export function Services({ heading, intro, items }: ServicesProps) {
   return (
     <section
       aria-labelledby="services-heading"
-      className="relative isolate overflow-x-clip text-dark"
+      className="relative isolate text-dark"
     >
       {/* Continuous cream body: 30% Normal texture + separate texture effect. */}
       <div aria-hidden="true" className="absolute inset-0 isolate">
@@ -47,11 +47,11 @@ export function Services({ heading, intro, items }: ServicesProps) {
         <div className="texture-fill absolute inset-0 opacity-30" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-[920px] px-6 pt-20 md:px-6 md:pt-[180px] lg:px-0">
+      <div className="relative mx-auto w-full max-w-[920px] px-6 pt-20 md:px-32 md:pt-[180px]">
         <div className="max-w-[700px]">
           <h2
             id="services-heading"
-            className="font-display text-[34px] leading-[1.05] tracking-[-0.01em] md:text-[52px]"
+            className="font-display text-[34px] leading-[1.05] tracking-[-0.01em] md:text-[52px] uppercase"
           >
             {heading}
           </h2>

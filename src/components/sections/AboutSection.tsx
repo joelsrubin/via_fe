@@ -30,7 +30,7 @@ export function AboutSection({ heading, body }: AboutSectionProps) {
       <div className="relative mx-auto flex min-h-[448px] w-full max-w-[700px] flex-col items-center justify-center px-7 py-16 text-center md:min-h-[736px] md:px-0">
         <h2
           id="about-heading"
-          className="font-display text-[30px] leading-[1.05] tracking-[-0.01em] md:text-[52px]"
+          className="font-display text-[30px] leading-[1.05] tracking-[-0.01em] md:text-[52px] uppercase"
         >
           {heading}
         </h2>

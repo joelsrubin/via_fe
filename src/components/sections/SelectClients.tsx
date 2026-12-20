@@ -32,7 +32,7 @@ export function SelectClients({ heading, clients, cta }: SelectClientsProps) {
         className="texture-fill pointer-events-none absolute inset-0 opacity-40"
       />
 
-      <div className="relative mx-auto w-full max-w-[920px] px-6 pt-[100px] pb-10 md:px-6 md:pt-[140px] md:pb-20 lg:px-0">
+      <div className="relative mx-auto w-full max-w-[920px] px-6 pt-[100px] pb-10 md:px-32 md:pt-[140px] md:pb-20">
         <h2
           id="clients-heading"
           className="font-display text-[34px] leading-[1.05] tracking-[-0.01em] md:text-[52px] uppercase"
@@ -67,11 +67,11 @@ export function SelectClients({ heading, clients, cta }: SelectClientsProps) {
 
         <a
           href={cta.href}
-          className="w-full sm:w-auto mt-[60px] inline-flex h-12 items-center justify-center whitespace-nowrap text-center sm:justify-start sm:text-left gap-2 rounded-full bg-orange px-7 text-[16px] font-medium text-black sm:text-white uppercase transition-colors hover:bg-orange-hover active:bg-orange-hover md:h-[52px]"
+          className="w-full md:w-auto mt-[60px] inline-flex h-12 items-center justify-center whitespace-nowrap text-center md:justify-start md:text-left gap-2 rounded-full bg-orange px-7 text-[16px] font-medium text-black md:text-white uppercase transition-colors hover:bg-orange-hover active:bg-orange-hover md:h-[52px]"
         >
           {cta.label}
           <Image
-            className="invert shrink-0 sm:invert-0"
+            className="invert shrink-0 md:invert-0"
             src="/arrow.svg"
             alt="Arrow Right"
             width={20}
