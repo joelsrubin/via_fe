@@ -35,7 +35,7 @@ export function SelectClients({ heading, clients, cta }: SelectClientsProps) {
       <div className="relative mx-auto w-full max-w-[920px] px-6 pt-[100px] pb-10 md:px-32 md:pt-[140px] md:pb-20">
         <h2
           id="clients-heading"
-          className="font-display text-[34px] leading-[1.05] tracking-[-0.01em] md:text-[52px] uppercase"
+          className="font-display text-[34px] leading-[1.05] tracking-[-0.01em] md:text-[36px] uppercase"
         >
           {heading}
         </h2>
@@ -52,7 +52,7 @@ export function SelectClients({ heading, clients, cta }: SelectClientsProps) {
                       ? "noopener noreferrer"
                       : undefined
                   }
-                  className="inline-flex items-center px-2 py-2 font-display text-[18px] leading-none transition-colors focus-visible:text-client-hover md:hover:text-client-hover hover:underline"
+                  className="inline-flex items-center font-display text-[18px] leading-none transition-colors focus-visible:text-client-hover md:hover:text-client-hover hover:underline"
                 >
                   {client.text}
                 </a>

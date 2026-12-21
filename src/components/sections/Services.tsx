@@ -51,11 +51,11 @@ export function Services({ heading, intro, items }: ServicesProps) {
         <div className="max-w-[700px]">
           <h2
             id="services-heading"
-            className="font-display text-[34px] leading-[1.05] tracking-[-0.01em] md:text-[52px] uppercase"
+            className="font-display text-[34px] leading-[1.05] tracking-[-0.01em] md:text-[36px] uppercase"
           >
             {heading}
           </h2>
-          <p className="mt-5 text-[17px] leading-[26px] text-muted md:mt-6 md:text-[21px] md:leading-[34px]">
+          <p className="mt-5 text-[17px] leading-[26px] md:mt-6 md:text-[18px]">
             {intro}
           </p>
         </div>
@@ -68,16 +68,16 @@ export function Services({ heading, intro, items }: ServicesProps) {
 
             return (
               <li key={item.id}>
-                <h3 className="font-display text-[24px] leading-none md:text-[30px]">
+                <h3 className="font-display text-[24px] leading-none md:text-[28px]">
                   <button
                     type="button"
                     id={triggerId}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenId(isOpen ? null : item.id)}
-                    className="group flex w-full cursor-pointer items-center justify-start gap-4 text-left"
+                    className="group flex w-full cursor-pointer items-center justify-between gap-4 text-left md:justify-start"
                   >
-                    <span className="uppercase">{item.title}</span>
+                    <span className="uppercase text-[28px]">{item.title}</span>
                     <svg
                       viewBox="0 0 24 24"
                       aria-hidden="true"

@@ -14,7 +14,7 @@ export function SocialIcon({ name, className }: SocialIconProps) {
     case "instagram":
       return (
         <svg
-          viewBox="0 0 42 42"
+          viewBox="5.36023 5.36023 31.27947 31.27947"
           aria-hidden="true"
           className={className}
           fill="none"
@@ -37,7 +37,7 @@ export function SocialIcon({ name, className }: SocialIconProps) {
     case "linkedin":
       return (
         <svg
-          viewBox="0 0 42 42"
+          viewBox="5.35498 5.355 31.29002 31.29"
           aria-hidden="true"
           className={className}
           fill="none"
@@ -64,7 +64,7 @@ export function SocialIcon({ name, className }: SocialIconProps) {
     case "mail":
       return (
         <svg
-          viewBox="0 0 42 42"
+          viewBox="3.61377 7.11375 34.77253 27.77255"
           aria-hidden="true"
           className={className}
           fill="none"

@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/Hero";
 import { SelectClients } from "@/components/sections/SelectClients";
 import { Services } from "@/components/sections/Services";
 import { StickyWordmark } from "@/components/StickyWordmark";
+import { Sun } from "@/components/Sun";
 import { resolveHomeContent } from "@/content/home";
 import { sanityFetch } from "@/sanity/lib/client";
 import { HOME_PAGE_QUERY } from "@/sanity/lib/queries";
@@ -33,6 +34,7 @@ export default async function Home() {
           cta={content.cta}
         />
         <FooterSection socials={content.footer.socials} />
+        <Sun />
       </div>
     </main>
   );

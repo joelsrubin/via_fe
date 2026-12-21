@@ -61,6 +61,19 @@ body {
 }
 
 /**
+ * Section-scale grain for the sun discs. The shared texture is `cover`-fitted
+ * to each full-width section, so on a 48px disc that would collapse into a
+ * flat average colour. Sizing it to the viewport width keeps the grain at the
+ * same scale as the section behind the disc.
+ */
+.sun-texture {
+  background-image: url("/texture.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100vw auto;
+}
+
+/**
  * Separate Noise / Texture effect layered with the shared texture image.
  * Used on the About background (desktop only) and Services background.
  */
