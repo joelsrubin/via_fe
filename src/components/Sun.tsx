@@ -14,9 +14,9 @@ import { useEffect, useRef } from "react";
  *
  * Each disc lives in a window whose bottom edge is its horizon and which
  * clips its overflow, so the disc stays tucked below the wave (or the cream
- * Services body) until the scroll progress lifts it fully above the line,
- * where it comes to rest on the horizon. The right sun's window is 10px
- * taller, so it settles 10px higher while still hiding behind the wave.
+ * Services body) until the scroll progress lifts it fully above the line.
+ * The windows are 10px taller than the discs, so every disc settles 10px
+ * clear above its horizon while still hiding behind the wave when tucked.
  */
 
 const HIDDEN_TRAVEL = 150;
@@ -115,12 +115,6 @@ type SunConfig = {
   left: number;
   /** Which live edge the disc rises out of. */
   horizon: Horizon;
-  /**
-   * Track height. Extending it upward adds travel above the horizon while the
-   * window's bottom edge (the hiding line) stays on the live edge, so the disc
-   * can settle higher without losing the wave as its mask.
-   */
-  windowClassName?: string;
   /** x in the shared 1440 × 155 wave viewBox, for the two wave horizons. */
   waveX?: number;
   /** Texture blend + opacity matching the section the disc sits over. */
@@ -149,8 +143,6 @@ const SUNS: readonly SunConfig[] = [
     left: 5 / 6,
     horizon: "services",
     waveX: (WAVE_VIEWBOX_WIDTH * 5) / 6,
-    // 24px / 48px disc + 10px of extra track above the wave.
-    windowClassName: "h-[34px] md:h-[58px]",
     texture: "opacity-30",
     noiseClassName: "block",
   },
@@ -185,16 +177,24 @@ export function Sun() {
       frame = 0;
       const viewportHeight = window.innerHeight;
       const scrollTop = window.scrollY;
-      const travel = Math.max(viewportHeight * 0.8, 1);
 
       SUNS.forEach((_, index) => {
         const disc = discsRef.current[index];
         if (!disc) return;
 
-        const horizonY = horizons[index] - scrollTop;
+        // Start when the horizon enters the bottom of the viewport, but never
+        // before the top of the page: the first sun's horizon is already
+        // visible on load, and on tall viewports pre-rolling its progress
+        // would leave it peeking above the hero wave instead of tucked away.
+        // Settle when the horizon reaches the upper fifth of the viewport.
+        const start = Math.max(horizons[index] - viewportHeight, 0);
+        const finish = Math.max(
+          horizons[index] - viewportHeight * 0.2,
+          start + 1,
+        );
         const raw = reduceMotion.matches
           ? 1
-          : (viewportHeight - horizonY) / travel;
+          : (scrollTop - start) / (finish - start);
         const progress = Math.min(Math.max(raw, 0), 1);
         const eased =
           progress < 0.5
@@ -288,9 +288,8 @@ export function Sun() {
           ref={(element) => {
             windowsRef.current[index] = element;
           }}
-          className={`absolute w-6 origin-bottom overflow-hidden md:w-12 ${
-            sun.windowClassName ?? "h-6 md:h-12"
-          }`}
+          // 24px / 48px disc + 10px of track above the horizon.
+          className="absolute h-[34px] w-6 origin-bottom overflow-hidden md:h-[58px] md:w-12"
         >
           <span
             ref={(element) => {
