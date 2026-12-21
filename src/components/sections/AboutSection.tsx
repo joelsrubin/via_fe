@@ -20,14 +20,15 @@ export function AboutSection({ heading, body }: AboutSectionProps) {
     <section aria-labelledby="about-heading" className="relative text-dark">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-[42px] bottom-0 isolate md:-top-[154px]"
+        className="about-wave-mask pointer-events-none absolute inset-x-0 -top-[42px] bottom-0 isolate z-20 md:-top-[154px]"
       >
+        <div className="absolute inset-0 bg-navy" />
         <div className="absolute inset-0 bg-about-wave/95 md:bg-about" />
         <div className="texture-fill absolute inset-0 opacity-[0.6] mix-blend-overlay" />
       </div>
-      <NoiseEffect className="inset-x-0 -top-[154px] bottom-0 hidden md:block" />
+      <NoiseEffect className="about-wave-mask inset-x-0 -top-[154px] bottom-0 z-[21] hidden md:block" />
 
-      <div className="relative mx-auto flex min-h-[448px] w-full max-w-[700px] flex-col items-center justify-center px-7 py-16 text-center md:min-h-[736px] md:px-0">
+      <div className="relative z-30 mx-auto flex min-h-[448px] w-full max-w-[700px] flex-col items-center justify-center px-7 py-16 text-center md:min-h-[736px] md:px-0">
         <h2
           id="about-heading"
           className="font-display text-[30px] leading-[1.05] tracking-[-0.01em] md:text-[36px] uppercase"

@@ -29,10 +29,10 @@ export function Services({ heading, intro, items }: ServicesProps) {
   return (
     <section
       aria-labelledby="services-heading"
-      className="relative isolate text-dark"
+      className="relative text-dark"
     >
       {/* Continuous cream body: 30% Normal texture + separate texture effect. */}
-      <div aria-hidden="true" className="absolute inset-0 isolate">
+      <div aria-hidden="true" className="absolute inset-0 isolate z-[50]">
         <div className="absolute inset-0 bg-cream" />
         <div className="texture-fill absolute inset-0 opacity-30" />
         <NoiseEffect className="inset-0" />
@@ -41,13 +41,13 @@ export function Services({ heading, intro, items }: ServicesProps) {
       {/* Lower wave: fixed-height navy fill + 30% Normal texture. */}
       <div
         aria-hidden="true"
-        className="wave-shape absolute inset-x-0 bottom-0 h-[52px] md:h-[154px]"
+        className="wave-shape absolute inset-x-0 bottom-0 z-[70] h-[52px] md:h-[154px]"
       >
         <div className="absolute inset-0 bg-navy" />
         <div className="texture-fill absolute inset-0 opacity-30" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-[920px] px-6 pt-20 md:px-32 md:pt-[180px]">
+      <div className="relative z-[80] mx-auto w-full max-w-[920px] px-6 pt-20 md:px-32 md:pt-[180px]">
         <div className="max-w-[700px]">
           <h2
             id="services-heading"

@@ -12,11 +12,14 @@ import { useEffect, useRef } from "react";
  *  - center → the About / Services seam
  *  - right  → the Services lower wave at the last viewport third
  *
- * Each disc lives in a window whose bottom edge is its horizon and which
- * clips its overflow, so the disc stays tucked below the wave (or the cream
- * Services body) until the scroll progress lifts it fully above the line.
+ * Each disc is positioned in the stacking order between its background and
+ * the section layer that forms its horizon (the masked About extension, the
+ * cream Services body, or the navy Services wave). Those real wave-shaped
+ * layers occlude the disc along the actual curved edge instead of a flat
+ * clipped window, while the disc remains visible above the horizon.
  * The windows are 10px taller than the discs, so every disc settles 10px
- * clear above its horizon while still hiding behind the wave when tucked.
+ * clear above its horizon while still fully hiding behind the wave when
+ * tucked below it.
  */
 
 const HIDDEN_TRAVEL = 150;
@@ -121,6 +124,8 @@ type SunConfig = {
   texture: string;
   /** Match the local section's separate noise layer. */
   noiseClassName?: string;
+  /** Stacking order: above its backdrop, below the wave layer that hides it. */
+  zIndex: number;
 };
 
 const SUNS: readonly SunConfig[] = [
@@ -130,6 +135,7 @@ const SUNS: readonly SunConfig[] = [
     horizon: "hero",
     waveX: FIRST_CREST_X,
     texture: "opacity-[0.35] mix-blend-overlay",
+    zIndex: 10,
   },
   {
     key: "center",
@@ -137,6 +143,7 @@ const SUNS: readonly SunConfig[] = [
     horizon: "seam",
     texture: "opacity-[0.6] mix-blend-overlay",
     noiseClassName: "hidden md:block",
+    zIndex: 40,
   },
   {
     key: "right",
@@ -145,6 +152,7 @@ const SUNS: readonly SunConfig[] = [
     waveX: (WAVE_VIEWBOX_WIDTH * 5) / 6,
     texture: "opacity-30",
     noiseClassName: "block",
+    zIndex: 60,
   },
 ];
 
@@ -226,7 +234,6 @@ export function Sun() {
         if (!windowElement) return;
 
         let horizon = documentBottom(about);
-        let angle = 0;
 
         if (sun.horizon !== "seam" && sun.waveX !== undefined) {
           const isHero = sun.horizon === "hero";
@@ -238,22 +245,12 @@ export function Sun() {
 
           horizon =
             bandTop + (waveTopAt(sun.waveX) / WAVE_VIEWBOX_HEIGHT) * waveHeight;
-
-          // Rotate the clip to the wave's local tangent so the flat bottom of
-          // the disc follows the curve (the tangent is within ~1px over 48px).
-          const slope =
-            (waveTopAt(sun.waveX + 1) - waveTopAt(sun.waveX - 1)) / 2;
-          const screenSlope =
-            slope *
-            (waveHeight / WAVE_VIEWBOX_HEIGHT) /
-            (layerWidth / WAVE_VIEWBOX_WIDTH);
-          angle = (Math.atan(screenSlope) * 180) / Math.PI;
         }
 
         horizons[index] = horizon;
         windowElement.style.left = `${layerWidth * sun.left}px`;
         windowElement.style.top = `${horizon - layerTop}px`;
-        windowElement.style.transform = `translate(-50%, -100%) rotate(${angle}deg)`;
+        windowElement.style.transform = "translate(-50%, -100%)";
       });
 
       render();
@@ -280,7 +277,7 @@ export function Sun() {
     <div
       ref={layerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-20"
+      className="pointer-events-none absolute inset-0"
     >
       {SUNS.map((sun, index) => (
         <div
@@ -288,8 +285,9 @@ export function Sun() {
           ref={(element) => {
             windowsRef.current[index] = element;
           }}
+          style={{ zIndex: sun.zIndex }}
           // 24px / 48px disc + 10px of track above the horizon.
-          className="absolute h-[34px] w-6 origin-bottom overflow-hidden md:h-[58px] md:w-12"
+          className="absolute h-[34px] w-6 md:h-[58px] md:w-12"
         >
           <span
             ref={(element) => {

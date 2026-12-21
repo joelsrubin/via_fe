@@ -12,17 +12,17 @@ export function Hero() {
   return (
     <section
       aria-label="Via"
-      className="relative z-10 h-[528px] text-cream md:h-[660px]"
+      className="relative h-[528px] text-cream md:h-[660px]"
     >
       <div
         aria-hidden="true"
-        className="wave-cutout absolute inset-0 isolate [--wave-h:42px] md:[--wave-h:154px]"
+        className="wave-cutout absolute inset-0 isolate z-0 [--wave-h:42px] md:[--wave-h:154px]"
       >
         <div className="absolute inset-0 bg-navy" />
         <div className="texture-fill absolute inset-0 opacity-[0.35] mix-blend-overlay" />
       </div>
 
-      <div className="relative z-10 flex justify-center pt-[220px] md:pt-[260px]">
+      <div className="relative z-30 flex justify-center pt-[220px] md:pt-[260px]">
         <Image
           src="/logo.svg"
           alt="Via"

@@ -55,7 +55,7 @@ export function StickyWordmark() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none sticky top-0 z-30 hidden h-0 md:-mt-[118px] md:mb-[118px] md:block"
+      className="pointer-events-none sticky top-0 z-[100] hidden h-0 md:-mt-[118px] md:mb-[118px] md:block"
     >
       <div className="w-fit pl-5 pt-4 md:pl-10 md:pt-8">
         <svg

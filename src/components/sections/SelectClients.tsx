@@ -30,7 +30,7 @@ export function SelectClients({ heading, clients, cta }: SelectClientsProps) {
   return (
     <section
       aria-labelledby="clients-heading"
-      className="relative isolate bg-navy text-light md:min-h-[calc(100svh-250px)]"
+      className="relative isolate z-[90] bg-navy text-light md:min-h-[calc(100svh-250px)]"
     >
       <div
         aria-hidden="true"

@@ -116,6 +116,42 @@ body {
 }
 
 /**
+ * Masks the About background's upward extension so only the region below the
+ * shared wave curve paints there. The About background can then sit above the
+ * left sun in the stacking order and occlude it along the real curved horizon
+ * while staying invisible over the navy hero above the wave.
+ */
+.about-wave-mask {
+  --about-wave-h: 42px;
+  -webkit-mask-image:
+    linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%20155'%20preserveAspectRatio%3D'none'%3E%3Cpath%20fill%3D'white'%20fill-rule%3D'evenodd'%20d%3D'M927.833%2021.9405C956.992%2035.3848%20984.689%2051.777%201013.61%2065.7067C1052.08%2084.2383%201095.4%2092.6444%201137.56%2097.3726C1209.21%20105.408%201275.68%2094.0258%201344.86%2077.554C1377.89%2067.2639%201409.3%2054.3663%201440%2042.5859V155H0V38.0871C15.1128%2036.1779%2030.6336%2034.7811%2046.4757%2033.7589C131.12%2028.297%20211.148%2050.1913%20290.914%2075.5331C373.712%20101.838%20453.416%20102.716%20537.484%2077.9652C590.706%2062.2959%20641.973%2040.699%20694.71%2023.5315C772.063%20-1.64931%20852.402%20-12.8393%20927.833%2021.9405Z'%2F%3E%3C%2Fsvg%3E");
+  mask-image:
+    linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%20155'%20preserveAspectRatio%3D'none'%3E%3Cpath%20fill%3D'white'%20fill-rule%3D'evenodd'%20d%3D'M927.833%2021.9405C956.992%2035.3848%20984.689%2051.777%201013.61%2065.7067C1052.08%2084.2383%201095.4%2092.6444%201137.56%2097.3726C1209.21%20105.408%201275.68%2094.0258%201344.86%2077.554C1377.89%2067.2639%201409.3%2054.3663%201440%2042.5859V155H0V38.0871C15.1128%2036.1779%2030.6336%2034.7811%2046.4757%2033.7589C131.12%2028.297%20211.148%2050.1913%20290.914%2075.5331C373.712%20101.838%20453.416%20102.716%20537.484%2077.9652C590.706%2062.2959%20641.973%2040.699%20694.71%2023.5315C772.063%20-1.64931%20852.402%20-12.8393%20927.833%2021.9405Z'%2F%3E%3C%2Fsvg%3E");
+  -webkit-mask-size:
+    100% calc(100% - var(--about-wave-h)),
+    100% var(--about-wave-h);
+  mask-size:
+    100% calc(100% - var(--about-wave-h)),
+    100% var(--about-wave-h);
+  -webkit-mask-position:
+    bottom,
+    top;
+  mask-position:
+    bottom,
+    top;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+@media (min-width: 48rem) {
+  .about-wave-mask {
+    --about-wave-h: 154px;
+  }
+}
+
+/**
  * Paints the wave-shaped region itself (the inverse of `.wave-cutout`)
  * so the desktop lower wave can carry its own navy fill and 30% texture.
  */
