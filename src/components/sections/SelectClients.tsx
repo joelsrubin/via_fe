@@ -20,12 +20,17 @@ function isExternalHref(href: string): boolean {
  * Mobile (390): 100 top / 40 bottom padding; 24 side insets;
  *   20 heading → list; 60 list end → CTA.
  * Background uses navy with 40% Normal texture.
+ *
+ * On desktop the section fills the viewport (minus the 122px footer) at the
+ * bottom of the page. That ensures that at max scroll the Services lower wave
+ * has fully cleared the sticky wordmark, which then sits entirely on the navy
+ * Clients background instead of being bisected by the wave edge.
  */
 export function SelectClients({ heading, clients, cta }: SelectClientsProps) {
   return (
     <section
       aria-labelledby="clients-heading"
-      className="relative isolate bg-navy text-light"
+      className="relative isolate bg-navy text-light md:min-h-[calc(100svh-250px)]"
     >
       <div
         aria-hidden="true"

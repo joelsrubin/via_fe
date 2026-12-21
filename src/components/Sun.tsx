@@ -8,14 +8,15 @@ import { useEffect, useRef } from "react";
  * the page scrolls down, and sink back behind them when it scrolls up.
  *
  * Horizons are measured from the live page rather than hard-coded:
- *  - left   → the hero's lower wave at the first viewport third
+ *  - left   → the first (leftmost) crest of the hero's lower wave
  *  - center → the About / Services seam
  *  - right  → the Services lower wave at the last viewport third
  *
  * Each disc lives in a window whose bottom edge is its horizon and which
  * clips its overflow, so the disc stays tucked below the wave (or the cream
  * Services body) until the scroll progress lifts it fully above the line,
- * where it comes to rest tangent to the horizon.
+ * where it comes to rest on the horizon. The right sun's window is 10px
+ * taller, so it settles 10px higher while still hiding behind the wave.
  */
 
 const HIDDEN_TRAVEL = 150;
@@ -48,47 +49,6 @@ const WAVE_TOP: readonly WaveSegment[] = [
   [1013.61, 65.7067, 1052.08, 84.2383, 1095.4, 92.6444, 1137.56, 97.3726],
   [1137.56, 97.3726, 1209.21, 105.408, 1275.68, 94.0258, 1344.86, 77.554],
   [1344.86, 77.554, 1377.89, 67.2639, 1409.3, 54.3663, 1440, 42.5859],
-];
-
-type Horizon = "hero" | "seam" | "services";
-
-type SunConfig = {
-  key: string;
-  /** Centre as a fraction of the viewport width. */
-  left: number;
-  /** Which live edge the disc rises out of. */
-  horizon: Horizon;
-  /** x in the shared 1440 × 155 wave viewBox, for the two wave horizons. */
-  waveX?: number;
-  /** Texture blend + opacity matching the section the disc sits over. */
-  texture: string;
-  /** Match the local section's separate noise layer. */
-  noiseClassName?: string;
-};
-
-const SUNS: readonly SunConfig[] = [
-  {
-    key: "left",
-    left: 1 / 6,
-    horizon: "hero",
-    waveX: WAVE_VIEWBOX_WIDTH / 6,
-    texture: "opacity-[0.35] mix-blend-overlay",
-  },
-  {
-    key: "center",
-    left: 1 / 2,
-    horizon: "seam",
-    texture: "opacity-[0.6] mix-blend-overlay",
-    noiseClassName: "hidden md:block",
-  },
-  {
-    key: "right",
-    left: 5 / 6,
-    horizon: "services",
-    waveX: (WAVE_VIEWBOX_WIDTH * 5) / 6,
-    texture: "opacity-30",
-    noiseClassName: "block",
-  },
 ];
 
 function cubicValue(a: number, b: number, c: number, d: number, t: number) {
@@ -128,6 +88,73 @@ function waveTopAt(x: number) {
     (low + high) / 2,
   );
 }
+
+/**
+ * x of the first (leftmost) crest of the shared wave, i.e. where the path
+ * stops rising. The left sun sits on this crest — roughly above the "i" of
+ * the sticky wordmark on desktop.
+ */
+function findFirstCrestX() {
+  const step = 0.25;
+  let previous = waveTopAt(0);
+  for (let x = step; x <= WAVE_VIEWBOX_WIDTH; x += step) {
+    const y = waveTopAt(x);
+    if (y > previous) return x - step;
+    previous = y;
+  }
+  return 0;
+}
+
+const FIRST_CREST_X = findFirstCrestX();
+
+type Horizon = "hero" | "seam" | "services";
+
+type SunConfig = {
+  key: string;
+  /** Centre as a fraction of the viewport width. */
+  left: number;
+  /** Which live edge the disc rises out of. */
+  horizon: Horizon;
+  /**
+   * Track height. Extending it upward adds travel above the horizon while the
+   * window's bottom edge (the hiding line) stays on the live edge, so the disc
+   * can settle higher without losing the wave as its mask.
+   */
+  windowClassName?: string;
+  /** x in the shared 1440 × 155 wave viewBox, for the two wave horizons. */
+  waveX?: number;
+  /** Texture blend + opacity matching the section the disc sits over. */
+  texture: string;
+  /** Match the local section's separate noise layer. */
+  noiseClassName?: string;
+};
+
+const SUNS: readonly SunConfig[] = [
+  {
+    key: "left",
+    left: FIRST_CREST_X / WAVE_VIEWBOX_WIDTH,
+    horizon: "hero",
+    waveX: FIRST_CREST_X,
+    texture: "opacity-[0.35] mix-blend-overlay",
+  },
+  {
+    key: "center",
+    left: 1 / 2,
+    horizon: "seam",
+    texture: "opacity-[0.6] mix-blend-overlay",
+    noiseClassName: "hidden md:block",
+  },
+  {
+    key: "right",
+    left: 5 / 6,
+    horizon: "services",
+    waveX: (WAVE_VIEWBOX_WIDTH * 5) / 6,
+    // 24px / 48px disc + 10px of extra track above the wave.
+    windowClassName: "h-[34px] md:h-[58px]",
+    texture: "opacity-30",
+    noiseClassName: "block",
+  },
+];
 
 export function Sun() {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -261,7 +288,9 @@ export function Sun() {
           ref={(element) => {
             windowsRef.current[index] = element;
           }}
-          className="absolute h-6 w-6 origin-bottom overflow-hidden md:h-12 md:w-12"
+          className={`absolute w-6 origin-bottom overflow-hidden md:w-12 ${
+            sun.windowClassName ?? "h-6 md:h-12"
+          }`}
         >
           <span
             ref={(element) => {
